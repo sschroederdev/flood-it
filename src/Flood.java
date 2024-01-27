@@ -26,11 +26,13 @@ public class Flood {
             List<Coord> neighbors = flooded_list.get(i).neighbors(board_size);
          //   System.out.println("Coord to the right: " + rightCord);
             for(int g = 0; g < neighbors.size()-1; g++){
-                if(neighbors.get(g).onBoard(board_size)) {
+                Coord currentNeighborCoord = neighbors.get(g);
+                if(currentNeighborCoord.onBoard(board_size)) {
                     WaterColor tileColor = color;
                     for(int k = 0;k < tiles.length;k++){
                         for(int r = 0; r < tiles[0].length;r++) {
-                            if(neighbors.get(g).equals(tiles[k][r].getCoord())){
+                            if(currentNeighborCoord.equals(tiles[k][r].getCoord())){
+                                System.out.println("neighbor tile : " + currentNeighborCoord + "tile: " + tiles[k][r]);
                                 tileColor = tiles[k][r].getColor();
                             }
                         }
@@ -38,15 +40,27 @@ public class Flood {
 
                      System.out.println("neighbor " + g + ": " + neighbors.get(g));
                        if(tileColor.equals(color)) {
-                           flooded_list.add(neighbors.get(g));
-                           System.out.println("tile added to flooded_list: " + neighbors.get(g));
-                           System.out.println("tile color: " + tileColor + " selected color: " + color);
+                           if(!inFloodList(currentNeighborCoord,flooded_list)){
+                               flooded_list.add(neighbors.get(g));
+                               System.out.println("tile added to flooded_list: " + neighbors.get(g));
+                           }else{
+                               System.out.println("tile already added to list");
+                           }
+
+
                        }
                }
             }
         }
     }
-
+    public static boolean inFloodList(Coord coord, LinkedList<Coord> flooded_list){
+        for(int i = 0; i < flooded_list.size(); i++){
+            if(flooded_list.get(i).equals(coord)){
+                return true;
+            }
+        }
+        return false;
+    }
     // An alternative implementation goes here.
     public static void flood1(WaterColor color,
                              LinkedList<Coord> flooded_list,

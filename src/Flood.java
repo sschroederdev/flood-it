@@ -62,12 +62,40 @@ public class Flood {
         return false;
     }
     // An alternative implementation goes here.
-    public static void flood1(WaterColor color,
-                             LinkedList<Coord> flooded_list,
-                             Tile[][] tiles,
-                             Integer board_size) {
+    public static void flood1(WaterColor color, LinkedList<Coord> flooded_list, Tile[][] tiles, Integer board_size) {
         // YOUR CODE
+
+        // First change the color of the flooded list.
+        for (Coord coord : flooded_list) {
+            tiles[coord.getX()][coord.getY()].setColor(color);
+        }
+
+        // Then check the neighbors of the flooded list.
+        // If they are the same color as the flooded list, add them to the flooded list.
+        // TODO: Need a helper function that gets the neighbors.
+        
     }
 
+    // returns next neighbors of flooded list
+    public static LinkedList<Coord> getNeighbors(Coord coord, Integer board_size){
+        LinkedList<Coord> neighbors = new LinkedList<Coord>();
+        Coord rightCord = new Coord(coord.getX()+1,coord.getY());
+        Coord leftCord = new Coord(coord.getX()-1,coord.getY());
+        Coord upCord = new Coord(coord.getX(),coord.getY()+1);
+        Coord downCord = new Coord(coord.getX(),coord.getY()-1);
+        if(rightCord.onBoard(board_size)){
+            neighbors.add(rightCord);
+        }
+        if(leftCord.onBoard(board_size)){
+            neighbors.add(leftCord);
+        }
+        if(upCord.onBoard(board_size)){
+            neighbors.add(upCord);
+        }
+        if(downCord.onBoard(board_size)){
+            neighbors.add(downCord);
+        }
+        return neighbors;
+    }
 
 }

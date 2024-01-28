@@ -66,21 +66,46 @@ public class Flood {
     // An alternative implementation goes here.
 
     // TODO 
-    // check if color clicked is the same as the color of the flooded list, if it is, dont increment.
-    // how is it getting incremented?
-
     public static void flood(WaterColor color, LinkedList<Coord> flooded_list, Tile[][] tiles, Integer board_size) {
         // YOUR CODE
-        // First change the color of the flooded list, only do this if the color of the flooded list is not the same as the color clicked.
-        if(tiles[0][0].getColor() != color){
-            for (Coord coord : flooded_list) {
-                search(coord, tiles, flooded_list, null, 0, color);
-            }
+        // // First change the color of the flooded list, only do this if the color of the flooded list is not the same as the color clicked.
+        // Change the color of the flooded list
+        if(tiles[0][0].getColor() == color){
+            return;
+        }         
+        for(Coord coord:flooded_list){
+            tiles[coord.getX()][coord.getY()].setColor(color);
         }
+        // Then search through the flooded list and change the color of adjacent tiles
+        Set<Coord> seen = new HashSet<>();
+        for (Coord coord : flooded_list) {
+            search(coord, tiles, seen, flooded_list, board_size, color);
+        }
+        flooded_list.addAll(seen);
+        for(Coord coord:flooded_list){
+            tiles[coord.getX()][coord.getY()].setColor(color);
+        }
+    }
+    
+    // recursive depth first search, (not 100% working)
+    private static void search(Coord coord, Tile[][] tiles, Set<Coord> seen,LinkedList<Coord> flooded_list, int board_size, WaterColor color) {
+        if (!coord.onBoard(board_size)||seen.contains(coord) || tiles[coord.getX()][coord.getY()].getColor() != color) {
+            return; // already seen or color doesnt match
+        }
+
+        // change the current tile
+        seen.add(coord);
+        tiles[coord.getX()][coord.getY()].setColor(color);
+
+        // Recursive calls for adjacent tiles
+        search(coord.left(), tiles, seen, flooded_list, board_size, color);
+        search(coord.up(), tiles, seen, flooded_list, board_size, color);
+        search(coord.right(), tiles,seen, flooded_list, board_size, color);
+        search(coord.down(), tiles,seen, flooded_list, board_size, color);
     }
 
 
-
+    //GETADJACENT METHOD
     private static List<Coord> getAdjacentCoords(LinkedList<Coord> flooded_list, int board_size, Tile[][] tiles, WaterColor color){
         // note: set doesn't contain duplicates
         Set<Coord> adjacentCoordsSet = new HashSet<>();        
@@ -114,31 +139,9 @@ public class Flood {
                 getAdjacentCoords(flooded_list, board_size, tiles, color);
             }
         }
-    
+
         // Remove the adjacent coords that are already in the flooded list
         adjacentCoordsSet.removeAll(flooded_list);
         return new LinkedList<>(adjacentCoordsSet);
     }
-    
-
-
-private static void search(Coord coord, Tile[][] tiles, LinkedList<Coord> flooded_list, Set<Coord> seen, int board_size, WaterColor color) {
-    if (coord.getX() < 0 || coord.getX() >= board_size || coord.getY() < 0 || coord.getY() >= board_size) {
-        return; // out of bounds
-    }
-    if (seen.contains(coord) || tiles[coord.getX()][coord.getY()].getColor() != color) {
-        return; // already seen or color doesnt match
-    }
-
-    // change the current tile
-    seen.add(coord);
-    tiles[coord.getX()][coord.getY()].setColor(color);
-    flooded_list.add(coord);
-
-    // Recursive calls for adjacent tiles
-    search(coord.left(), tiles, flooded_list, seen, board_size, color);
-    search(coord.up(), tiles, flooded_list, seen, board_size, color);
-    search(coord.right(), tiles, flooded_list, seen, board_size, color);
-    search(coord.down(), tiles, flooded_list, seen, board_size, color);
-}
 }

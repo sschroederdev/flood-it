@@ -71,11 +71,10 @@ public class Flood {
 
     public static void flood(WaterColor color, LinkedList<Coord> flooded_list, Tile[][] tiles, Integer board_size) {
         // YOUR CODE
-
         // First change the color of the flooded list, only do this if the color of the flooded list is not the same as the color clicked.
         if(tiles[0][0].getColor() != color){
             for (Coord coord : flooded_list) {
-                tiles[coord.getX()][coord.getY()].setColor(color);
+                search(coord, tiles, flooded_list, null, 0, color);
             }
         }
     }

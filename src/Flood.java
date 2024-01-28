@@ -61,6 +61,8 @@ public class Flood {
         }
         return false;
     }
+
+    
     // An alternative implementation goes here.
     public static void flood1(WaterColor color, LinkedList<Coord> flooded_list, Tile[][] tiles, Integer board_size) {
         // YOUR CODE
@@ -70,22 +72,22 @@ public class Flood {
             tiles[coord.getX()][coord.getY()].setColor(color);
         }
         List<Coord> adjacentCoords = getAdjacentCoords(flooded_list, board_size);
-
         // check if adjacentCoords is empty
         if (adjacentCoords.isEmpty()) return;
 
-        // check to see if colors of adjacent list and flooded list are the same. If so, add to flooded list.
+        // check to see if colors of adjacent list and flooded list are the same (This should just be the color watercolor). If so, add to flooded list.
         // dont need to check duplicates because adjacent list already does that.
-        
-        for (Coord coord : adjacentCoords){
-            if (tiles.get(x).get(y).getColor() == color) flooded_list.add(coord
+        for (Coord adjCoord : adjacentCoords){
+            if(tiles[adjCoord.getX()][adjCoord.getY()].getColor().equals(color)){
+                // add adjacent coord to flooded list and set its color to the color of the flooded list.
+                flooded_list.add(adjCoord);
+                tiles[adjCoord.getX()][adjCoord.getY()].setColor(color);
+            }
         }
-        // Then check the neighbors of the flooded list.
-        // If they are the same color as the flooded list, add them to the flooded list.
         
     }
 
-    // DONE (check)
+    // DONE (check) O(n) time
     // returns the tiles that are adjacent to the flooded list.
     // doesn't look at the color yet.
 

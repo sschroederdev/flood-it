@@ -12,7 +12,7 @@ public class Flood {
                               LinkedList<Coord> flooded_list,
                               Tile[][] tiles,
                               Integer board_size) {
-        for(int i = 0; i < board_size; i++){
+        for(int i = 0; i < flooded_list.size(); i++){
             Coord current = flooded_list.get(i);
             for(Coord neighbor : current.neighbors(board_size)){
                 if(tiles[neighbor.getY()][neighbor.getX()].getColor() == color){
@@ -25,11 +25,33 @@ public class Flood {
         }
     }
 
-
+    public static void flood2(WaterColor color, Tile[][] tiles, Integer board_size, Coord start) {
+        // Check if the start coordinate is valid
+        if (start.getX() < 0 || start.getX() >= board_size || start.getY() < 0 || start.getY() >= board_size) {
+            return;
+        }
+    
+        // Check if the tile at start is already of the desired color
+        if (tiles[start.getY()][start.getX()].getColor() == color) {
+            return;
+        }
+    
+        // Change the color of the current tile
+        tiles[start.getY()][start.getX()].setColor(color);
+    
+        // Recursively call flood for all neighbors
+        for (Coord neighbor : start.neighbors(board_size)) {
+            flood2(color, tiles, board_size, neighbor);
+        }
+    }
+    
+    // You would call this function with the starting coordinate.
+    // For example: flood(waterColor, tiles, boardSize, new Coord(startX, startY));
+    
     // An alternative implementation goes here.
 
     // TODO 
-    public static void flood1(WaterColor color, LinkedList<Coord> flooded_list, Tile[][] tiles, Integer board_size) {
+    public static void flood12(WaterColor color, LinkedList<Coord> flooded_list, Tile[][] tiles, Integer board_size) {
         // YOUR CODE
         // // First change the color of the flooded list, only do this if the color of the flooded list is not the same as the color clicked.
         // Change the color of the flooded list

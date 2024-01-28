@@ -69,33 +69,46 @@ public class Flood {
         for (Coord coord : flooded_list) {
             tiles[coord.getX()][coord.getY()].setColor(color);
         }
+        List<Coord> adjacentCoords = getAdjacentCoords(flooded_list, board_size);
 
+        // check if adjacentCoords is empty
+        if (adjacentCoords.isEmpty()) return;
+
+        // check to see if colors of adjacent list and flooded list are the same. If so, add to flooded list.
+        // dont need to check duplicates because adjacent list already does that.
+        
+        for (Coord coord : adjacentCoords){
+            if (tiles.get(x).get(y).getColor() == color) flooded_list.add(coord
+        }
         // Then check the neighbors of the flooded list.
         // If they are the same color as the flooded list, add them to the flooded list.
-        // TODO: Need a helper function that gets the neighbors.
         
     }
 
-    // returns next neighbors of flooded list
-    public static LinkedList<Coord> getNeighbors(Coord coord, Integer board_size){
-        LinkedList<Coord> neighbors = new LinkedList<Coord>();
-        Coord rightCord = new Coord(coord.getX()+1,coord.getY());
-        Coord leftCord = new Coord(coord.getX()-1,coord.getY());
-        Coord upCord = new Coord(coord.getX(),coord.getY()+1);
-        Coord downCord = new Coord(coord.getX(),coord.getY()-1);
-        if(rightCord.onBoard(board_size)){
-            neighbors.add(rightCord);
+    // DONE (check)
+    // returns the tiles that are adjacent to the flooded list.
+    // doesn't look at the color yet.
+
+    private static List<Coord> getAdjacentCoords(LinkedList<Coord> flooded_list, int board_size) {
+        // note: set doesnt contain duplicates
+        Set<Coord> adjacentCoordsSet = new HashSet<>();
+        
+        // checks the bounds for each adjacent coord to the flooded list and adds them to the set of adjacent coords.
+        for (Coord coord : flooded_list) {
+            // Left
+            if (coord.left().getX() > 0) adjacentCoordsSet.add(new Coord(coord.getX() - 1, coord.getY()));
+            // Up
+            if (coord.up().getY() > 0) adjacentCoordsSet.add(new Coord(coord.getX(), coord.getY() - 1));
+            // Right
+            if (coord.right().getX() < board_size - 1) adjacentCoordsSet.add(new Coord(coord.getX() + 1, coord.getY()));
+            // Down
+            if (coord.down().getY() < board_size - 1) adjacentCoordsSet.add(new Coord(coord.getX(), coord.getY() + 1));
         }
-        if(leftCord.onBoard(board_size)){
-            neighbors.add(leftCord);
-        }
-        if(upCord.onBoard(board_size)){
-            neighbors.add(upCord);
-        }
-        if(downCord.onBoard(board_size)){
-            neighbors.add(downCord);
-        }
-        return neighbors;
+        
+        // Remove the adjacent coords that are already in the flooded list
+        adjacentCoordsSet.removeAll(flooded_list);
+
+        return new LinkedList<>(adjacentCoordsSet);
     }
 
 }

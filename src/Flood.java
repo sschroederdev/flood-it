@@ -81,27 +81,29 @@ public class Flood {
         for (Coord coord : flooded_list) {
             search(coord, tiles, seen, flooded_list, board_size, color);
         }
-        flooded_list.addAll(seen);
-        for(Coord coord:flooded_list){
-            tiles[coord.getX()][coord.getY()].setColor(color);
-        }
+        // flooded_list.addAll(seen);
+        // for(Coord coord:flooded_list){
+        //     tiles[coord.getX()][coord.getY()].setColor(color);
+        // }
     }
     
     // recursive depth first search, (not 100% working)
     private static void search(Coord coord, Tile[][] tiles, Set<Coord> seen,LinkedList<Coord> flooded_list, int board_size, WaterColor color) {
-        if (!coord.onBoard(board_size)||seen.contains(coord) || tiles[coord.getX()][coord.getY()].getColor() != color) {
+        if (!coord.onBoard(board_size) || seen.contains(coord) || flooded_list.contains(coord) || tiles[coord.getX()][coord.getY()].getColor() != color) {
             return; // already seen or color doesnt match
         }
+        if(tiles[coord.getX()][coord.getY()].getColor() == color){
+            // change the current tile
+            seen.add(coord);
+            tiles[coord.getX()][coord.getY()].setColor(color);
+            flooded_list.add(coord);
 
-        // change the current tile
-        seen.add(coord);
-        tiles[coord.getX()][coord.getY()].setColor(color);
-
-        // Recursive calls for adjacent tiles
-        search(coord.left(), tiles, seen, flooded_list, board_size, color);
-        search(coord.up(), tiles, seen, flooded_list, board_size, color);
-        search(coord.right(), tiles,seen, flooded_list, board_size, color);
-        search(coord.down(), tiles,seen, flooded_list, board_size, color);
+            // Recursive calls for adjacent tiles
+            search(coord.left(), tiles, seen, flooded_list, board_size, color);
+            search(coord.up(), tiles, seen, flooded_list, board_size, color);
+            search(coord.right(), tiles,seen, flooded_list, board_size, color);
+            search(coord.down(), tiles,seen, flooded_list, board_size, color);
+        }
     }
 
 

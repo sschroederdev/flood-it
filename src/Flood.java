@@ -32,7 +32,7 @@ public class Flood {
 
         for (Coord coordinate : flooded_list) { // O(n) - Iterating over 'flooded_list'
             visited.add(coordinate); // O(1) on average - HashSet add operation
-            unvisited.addAll(coordinate.neighbors(board_size)); // O(k) - Adding neighbors, where k is the number of neighbors (depends on the 'neighbors' method implementation)
+            unvisited.addAll(coordinate.neighbors(board_size)); // O(4) -> O(n) Because there are max 4 neighbors , N,S,E,W
         }
 
         while (!unvisited.isEmpty()) { // O(m) - While loop runs for each element in 'unvisited', let m be the total number of elements that will be added to 'unvisited'
@@ -48,4 +48,10 @@ public class Flood {
         }
     }
 
+    // Write Up
+    // Q1. Time complexity of first implementation of flood was o(n).
+    // Q3. Yes, it matches up with what I see in the graph. It nested for loops which are o(n^2)
+    // Q4. For the first flood function I just used the flooded_list linked list. For my O(n) function I used a set and linked list to keep track of the visited and unvisited coords respectively.
+    //     I think this is the best time complexitiy for this function because it does it in the time it takes to visit each coordinate, and you cant go faster than the time it takes you to visit each coordinate.
+    // Q5. The time complexitiy of my function is O(n) because it is two loops that are both O(n), and we ignore the 2, so this is just O(n).
 }
